@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hébergeur d'Images</title>
+    <link rel="stylesheet" href="/Default.css">
+    <link rel="stylesheet" href="main.js">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📸 Hébergeur d'Images</h1>
+            <p class="subtitle">Téléchargez et partagez vos images gratuitement</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📤</div>
+                    <h2>Glissez-déposez votre image ici</h2>
+                    <p>ou</p>
+                    <label for="fileInput" class="upload-btn">Choisir une image</label>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <p class="file-info">PNG, JPG, GIF jusqu'à 10MB</p>
+                </div>
+
+                <div class="upload-progress hidden" id="uploadProgress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressText">Téléchargement en cours...</p>
+                </div>
+
+                <div class="upload-result hidden" id="uploadResult">
+                    <h3>Image téléchargée avec succès!</h3>
+                    <img id="uploadedImage" src="" alt="Image téléchargée">
+                    <div class="result-actions">
+                        <input type="text" id="imageUrl" readonly>
+                        <button class="copy-btn" id="copyBtn">Copier le lien</button>
+                        <button class="new-upload-btn" id="newUploadBtn">Nouvelle image</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="gallery-section">
+                <h2>Galerie récente</h2>
+                <div class="gallery" id="gallery">
+                    <div class="loading">Chargement des images...</div>
+                </div>
+            </section>
+        </main>
+
+       
+    </div>
+
+    <div class="modal hidden" id="imageModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <img id="modalImage" src="" alt="">
+            <div class="modal-info">
+                <input type="text" id="modalUrl" readonly>
+                <button class="copy-btn" id="modalCopyBtn">Copier le lien</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+
+     <footer>
+            <p>Hébergeur d'images gratuit - Tous droits réservés</p>
+        </footer>
+</body>
+</html>

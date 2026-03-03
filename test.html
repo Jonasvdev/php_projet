@@ -1,0 +1,46 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+<div class="product-customization">
+  <label for="name1">Nom 1</label>
+  <input type="text" id="name1" name="properties[Nom 1]" placeholder="Ex: Jonas" oninput="updatePreview()">
+
+  <label for="name2">Nom 2</label>
+  <input type="text" id="name2" name="properties[Nom 2]" placeholder="Ex: Dohou" oninput="updatePreview()">
+</div>
+
+
+<div class="image-preview" style="position: relative; display: inline-block;">
+  <img id="product-image" src="{{ product.featured_image | img_url: '600x600' }}" alt="{{ product.title }}" style="width:100%;">
+
+  <div id="text-overlay"
+       style="position: absolute; bottom: 20px; width: 100%; text-align: center; color: white; font-family: 'Pacifico', cursive; font-size: 22px;">
+  </div>
+</div>
+
+<script>
+  function updatePreview() {
+    const name1 = document.getElementById('name1').value;
+    const name2 = document.getElementById('name2').value;
+    const textOverlay = document.getElementById('text-overlay');
+
+    if (name1 || name2) {
+      textOverlay.textContent = `${name1} ♥ ${name2}`;
+    } else {
+      textOverlay.textContent = '';
+    }
+  }
+</script>
+
+<label for="date">Date</label>
+<input type="text" id="date" name="properties[Date]" placeholder="Ex: 01.08.2020" oninput="updatePreview()">
+
+
+</body>
+</html>
